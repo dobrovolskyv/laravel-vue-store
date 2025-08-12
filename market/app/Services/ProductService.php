@@ -16,6 +16,7 @@ class ProductService
     public static function update(Product $product, array $data): Product
     {
         $product->update($data);
+        //fresh для того если в продукте будут менять всякие релейшены и ларавель обновит сам 
         return $product->fresh();
     }
 }

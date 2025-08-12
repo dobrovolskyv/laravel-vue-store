@@ -3,16 +3,10 @@
 namespace App\Http\Requests\Admin\Param;
 
 use Illuminate\Foundation\Http\FormRequest;
+use App\Enums\Param\ParamFilterTypeEnum;
 
 class UpdateRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return false;
-    }
 
     /**
      * Get the validation rules that apply to the request.
@@ -22,7 +16,8 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title' => 'required|string',
+            'filter_type' => 'required|integer|in:' . ParamFilterTypeEnum::valuesAsString(),
         ];
     }
 }

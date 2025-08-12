@@ -38,7 +38,7 @@ class ProductController extends Controller
     {
         $data = $request->validated();
         $product = ProductService::store($data);
-
+        //resolve чтобы не оборачивал дополнительно в ключ дату
         return ProductResource::make($product)->resolve();
     }
 

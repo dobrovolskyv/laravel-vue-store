@@ -5,7 +5,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Middleware\isAdminMiddleware;
 use Illuminate\Support\Facades\Route;
 use \App\Http\Controllers\Admin\ProductController;
-use \App\Http\Controllers\Admin\ProductParentController;
+use \App\Http\Controllers\Admin\ProductGroupController;
 use \App\Http\Controllers\Admin\ParamController;
 use \App\Http\Controllers\Admin\CategoryController;
 
@@ -16,8 +16,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', isAdminMiddleware::c
     Route::resource('products', ProductController::class);
     Route::resource('params', ParamController::class);
     Route::resource('categories', CategoryController::class);
-    Route::resource('product-parents', ProductParentController::class)->parameters(['product-parents'=> 'productParent']);
+    Route::resource('product-groups', ProductGroupController::class)->parameters(['product-groups'=> 'productGroup']);
 
-
-   
 });

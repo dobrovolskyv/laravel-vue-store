@@ -28,7 +28,8 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        return inertia('Admin/Category/Create');
+        $categories = CategoryResource::collection(Category::all())->resolve();
+        return inertia('Admin/Category/Create', compact('categories'));
     }
 
     /**
@@ -37,9 +38,9 @@ class CategoryController extends Controller
     public function store(StoreRequest $request)
     {
         $data = $request->validated();
-        $category = ProductService::store($data);
+        $category = CategoryService::store($data);
 
-        return ProductResource::make($category)->resolve();
+        return CategoryResource::make($category)->resolve();
     }
 
     /**
@@ -47,8 +48,8 @@ class CategoryController extends Controller
      */
     public function show(Category $category)
     {
-        $category = ProductResource::make($category)->resolve();
-        return inertia('Admin/Category/Show', compact('product'));
+        $category = CategoryResource::make($category)->resolve();
+        return inertia('Admin/Category/Show', compact('category'));
     }
 
     /**
@@ -56,8 +57,9 @@ class CategoryController extends Controller
      */
     public function edit(Category $category)
     {
-        $category = ProductResource::make($category)->resolve();
-        return inertia('Admin/Category/Edit', compact('product'));
+        $categories = CategoryResource::collection(Category::all()->except($category->id))->resolve();
+        $category = CategoryResource::make($category)->resolve();
+        return inertia('Admin/Category/Edit', compact('category', 'categories'));
     }
 
     /**
@@ -66,9 +68,8 @@ class CategoryController extends Controller
     public function update(UpdateRequest $request, Category $category)
     {
         $data = $request->validated();
-        $category = ProductService::update($category, $data);
-
-        return ProductResource::make($category)->resolve();
+        $category = CategoryService::update($category, $data);
+        return CategoryResource::make($category)->resolve();
     }
 
     /**
